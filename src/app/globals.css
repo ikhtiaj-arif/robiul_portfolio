@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f7f8f6;
+  --color-surface: #eef2f0;
+  --color-tint: #dfeae7;
+  --color-line: #d3ddda;
+  --color-ink: #162a2d;
+  --color-muted: #52636a;
+  --color-primary: #103f43;
+  --color-primary-hover: #1a575b;
+  --color-primary-foreground: #f7f8f6;
+  --color-on-primary: #c2d8d5;
+  --color-accent: #2f716c;
+  --color-notice: #f0dca8;
+  /* Latin first (numbers, e-mail), then Bengali; the browser picks per character. */
+  --font-sans: var(--font-latin-sans, system-ui), var(--font-bn-sans, system-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-latin-serif, Georgia), var(--font-bn-serif, Georgia), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-ink;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal text-primary;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Bengali has tall marks above and below the line: more line height, no letter spacing. */
+  :lang(bn) body {
+    line-height: 1.75;
+  }
+
+  :lang(bn) :is(h1, h2, h3, p, a, li, span, dt, dd) {
+    letter-spacing: 0;
+  }
+
+  :lang(bn) :is(h1, h2, h3) {
+    line-height: 1.4;
+  }
+
+  :lang(bn) h1 {
+    line-height: 1.3;
+  }
+
+  /* Focus ring that stays visible on dark teal areas. */
+  #credentials :focus-visible,
+  footer :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @variant sm {
+    padding-inline: 2rem;
+  }
+}
+
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+  transition: background-size 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current] {
+  background-size: 100% 1.5px;
+}
+
+/* Motion: one page-load moment (the career bar) plus the menu. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .career-bar {
+    animation: draw 1.1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sheet-overlay[data-state="open"] {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .sheet-overlay[data-state="closed"] {
+    animation: fade-in 0.15s ease-in reverse forwards;
+  }
+
+  .sheet-panel[data-state="open"] {
+    animation: slide-in 0.25s ease-out;
+  }
+
+  .sheet-panel[data-state="closed"] {
+    animation: slide-in 0.18s ease-in reverse forwards;
+  }
+}
+
+@keyframes draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+}
