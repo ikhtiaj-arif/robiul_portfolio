@@ -13,7 +13,7 @@ export const profile: Profile = {
   siteUrl,
 
   name: { bn: "মোঃ রবিউল ইসলাম", en: "Md. Robiul Islam" },
-  monogram: { bn: "রই", en: "RI" },
+  monogram: "RI",
   designation: {
     bn: "নিবন্ধিত মেডিকেল প্র্যাকটিশনার (আর.এম.পি.) ও ফার্মাসিস্ট",
     en: "Registered Medical Practitioner (R.M.P.) & Pharmacist",

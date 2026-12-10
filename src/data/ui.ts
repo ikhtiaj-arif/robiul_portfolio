@@ -7,7 +7,6 @@ const bn = {
   skip: "মূল অংশে যান",
   navMain: "প্রধান মেনু",
   navMobile: "মোবাইল মেনু",
-  navFooter: "ফুটার মেনু",
   menu: "মেনু",
   openMenu: "মেনু খুলুন",
   closeMenu: "মেনু বন্ধ করুন",
@@ -41,6 +40,7 @@ const bn = {
   sendMessage: "বার্তা পাঠান",
   newTab: "(নতুন ট্যাবে খুলবে)",
   rights: "© {year} {name}। সর্বস্বত্ব সংরক্ষিত।",
+  credit: "ওয়েবসাইট: ইখতিয়াজ",
   description: "{name}, {designation}। {n}+ বছরের পেশাগত অভিজ্ঞতা। যোগ্যতা, কর্মজীবন ও যোগাযোগের তথ্য দেখুন।",
 };
 
@@ -50,7 +50,6 @@ const en: typeof bn = {
   skip: "Skip to content",
   navMain: "Main",
   navMobile: "Mobile",
-  navFooter: "Footer",
   menu: "Menu",
   openMenu: "Open menu",
   closeMenu: "Close menu",
@@ -80,10 +79,11 @@ const en: typeof bn = {
   phone: "Phone",
   whatsapp: "WhatsApp",
   email: "Email",
-  location: "Location",
+  location: "Address",
   sendMessage: "Send a message",
   newTab: "(opens in a new tab)",
   rights: "© {year} {name}. All rights reserved.",
+  credit: "Website by Ikhtiaj",
   description: "{name}, {designation} with {n}+ years of professional experience. View credentials, career history and contact details.",
 };
 

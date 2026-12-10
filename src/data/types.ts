@@ -31,7 +31,7 @@ export interface Expertise {
 export interface Profile {
   siteUrl: string;
   name: L;
-  monogram: L;
+  monogram: string;
   designation: L;
   tagline: L;
   portrait: { src: string; alt: L; position: string };

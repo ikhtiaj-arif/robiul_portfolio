@@ -7,6 +7,7 @@ export const navIds = ["about", "credentials", "experience", "contact"] as const
 
 export const paths: Record<Locale, string> = { bn: "/", en: "/en" };
 export const otherLocale = (locale: Locale): Locale => (locale === "bn" ? "en" : "bn");
+export const authorUrl = "https://ikhtiaj-arif.vercel.app/";
 
 export function contactLinks(locale: Locale) {
   const { phone, whatsapp, whatsappMessage, email, location } = getProfile(locale).contact;
