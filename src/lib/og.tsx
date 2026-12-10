@@ -24,7 +24,6 @@ export async function renderOg(locale: Locale) {
           <div style={{ display: "flex", fontSize: 78, lineHeight: 1.3 }}>{p.name}</div>
           <div style={{ display: "flex", fontSize: 38, marginTop: 20, color: "#c2d8d5" }}>{p.designation}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#f0dca8" }}>{p.isSampleData ? t.ogSample : ""}</div>
       </div>
     ),
     { ...ogSize, fonts: [{ name: "Noto Sans", data: latin, weight: 600, style: "normal" }] },

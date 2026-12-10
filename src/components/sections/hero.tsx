@@ -3,7 +3,7 @@ import { CareerSpan } from "@/components/career-span";
 import { Portrait } from "@/components/portrait";
 import { Button } from "@/components/ui/button";
 import { getProfile } from "@/data/localize";
-import { fill, ui } from "@/data/ui";
+import { ui } from "@/data/ui";
 import type { Locale } from "@/data/types";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -16,6 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
           {p.name}
         </h1>
         <p className="mt-4 max-w-xl font-serif text-lg leading-snug text-accent sm:text-2xl">{p.designation}</p>
+        <p className="mt-3 max-w-xl font-serif text-lg leading-snug text-muted sm:text-xl">{p.tagline}</p>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{p.introduction}</p>
         <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
           <Button asChild size="lg">
@@ -32,9 +33,6 @@ export function Hero({ locale }: { locale: Locale }) {
 
       <figure className="mx-auto w-full max-w-[27.5rem] md:mr-0">
         <Portrait portrait={p.portrait} monogram={p.monogram} />
-        {p.isSampleData && (
-          <figcaption className="mt-3 text-xs text-muted">{fill(t.samplePortrait, { credit: p.portrait.credit })}</figcaption>
-        )}
       </figure>
     </section>
   );

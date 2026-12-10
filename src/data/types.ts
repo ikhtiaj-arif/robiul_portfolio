@@ -5,19 +5,12 @@ export const defaultLocale: Locale = "bn";
 /** A text that exists in both languages. */
 export type L = Record<Locale, string>;
 
-export type ExpertiseIcon = "consultation" | "medicines" | "longTerm" | "education";
+export type ExpertiseIcon = "consultation" | "children" | "medicines" | "longTerm" | "education";
 
 export interface Registration {
   title: L;
   /** Not translated: copy exactly as issued. */
   number: string;
-  authority: L;
-}
-
-export interface Credential {
-  title: L;
-  institution: L;
-  year: number;
 }
 
 export interface Position {
@@ -36,22 +29,21 @@ export interface Expertise {
 }
 
 export interface Profile {
-  isSampleData: boolean;
   siteUrl: string;
   name: L;
   monogram: L;
   designation: L;
-  portrait: { src: string; alt: L; position: string; credit: string };
+  tagline: L;
+  portrait: { src: string; alt: L; position: string };
   experienceYears: number;
   careerStartYear: number;
   introduction: L;
   biography: L[];
   commitments: L[];
   registrations: Registration[];
-  qualifications: Credential[];
-  certifications: Credential[];
   experience: Position[];
   expertise: Expertise[];
+  visitingHours: { label: L; time: L }[];
   contact: {
     phone: string;
     whatsapp: string;

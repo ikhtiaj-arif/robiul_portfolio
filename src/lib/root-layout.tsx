@@ -30,7 +30,6 @@ export function makeMetadata(locale: Locale): Metadata {
       alternateLocale: ui[other].ogLocale,
     },
     twitter: { card: "summary_large_image", title, description },
-    robots: profile.isSampleData ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

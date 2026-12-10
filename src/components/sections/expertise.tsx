@@ -1,4 +1,4 @@
-import { HeartPulse, Pill, ShieldPlus, Stethoscope, type LucideIcon } from "lucide-react";
+import { Baby, HeartPulse, Pill, ShieldPlus, Stethoscope, type LucideIcon } from "lucide-react";
 import { Section } from "@/components/section";
 import { getProfile } from "@/data/localize";
 import { ui } from "@/data/ui";
@@ -6,6 +6,7 @@ import type { ExpertiseIcon, Locale } from "@/data/types";
 
 const icons: Record<ExpertiseIcon, LucideIcon> = {
   consultation: Stethoscope,
+  children: Baby,
   medicines: Pill,
   longTerm: HeartPulse,
   education: ShieldPlus,
@@ -18,7 +19,6 @@ export function ExpertiseSection({ locale }: { locale: Locale }) {
     <Section
       id="expertise"
       title={t.expertiseTitle}
-      note={p.isSampleData ? t.expertiseNote : undefined}
       className="border-t border-line bg-surface"
     >
       <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">

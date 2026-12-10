@@ -45,7 +45,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container-page">
         <div className="flex flex-col gap-2 border-t border-white/20 py-6 text-sm md:flex-row md:justify-between">
           <p>{fill(t.rights, { year: num(year, locale), name: p.name })}</p>
-          {p.isSampleData && <p>{t.demoSite}</p>}
         </div>
       </div>
     </footer>

@@ -22,7 +22,6 @@ export function Experience({ locale }: { locale: Locale }) {
     <Section
       id="experience"
       title={fill(t.experienceTitle, { n: num(p.experienceYears, locale) })}
-      note={p.isSampleData ? t.experienceNote : undefined}
     >
       <ol>
         {p.experience.map((position) => (

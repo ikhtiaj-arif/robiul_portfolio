@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 
 const text = {
   top: "২৬+ বছর পেশাগত অভিজ্ঞতা",
-  name: "ডা. পেশাজীবীর নাম",
-  designation: "নিবন্ধিত চিকিৎসক ও ফার্মাসিস্ট",
-  note: "কাল্পনিক নমুনা প্রোফাইল", // use "" once the real details are in
+  name: "মোঃ রবিউল ইসলাম",
+  designation: "নিবন্ধিত মেডিকেল প্র্যাকটিশনার (আর.এম.পি.) ও ফার্মাসিস্ট",
+  note: "",
 };
 const font = fileURLToPath(new URL("../src/app/fonts/noto-sans-bengali-bengali-wght-normal.woff2", import.meta.url));
 const out = fileURLToPath(new URL("../src/app/(bn)/opengraph-image.png", import.meta.url));

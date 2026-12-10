@@ -9,7 +9,7 @@ export function Portrait({ portrait, monogram }: { portrait: ResolvedProfile["po
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-tint">
+    <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-tint">
       <span aria-hidden className="absolute inset-0 grid place-items-center font-serif text-7xl text-primary/35">
         {monogram}
       </span>

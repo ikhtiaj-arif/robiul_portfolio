@@ -9,16 +9,14 @@ npm run dev      # http://localhost:3000
 npm run build && npm run start
 ```
 
-## Replacing the sample data
+## Updating the profile
 
 All content is in `src/data/profile.ts` (shape defined in `src/data/types.ts`).
 
-1. Replace every field with verified details.
-2. Photo: add it to `public/` (a 4:5 portrait, at least 900 x 1125 px), set `portrait.src` to `"/portrait.jpg"`,
-   update `alt`, and adjust `position` if the face is cropped. Then remove `images.remotePatterns` from `next.config.ts`.
-3. Set `siteUrl` to the live domain.
+1. Edit the bilingual fields with verified details.
+2. The portrait is `public/robiul.jpg` and is referenced by `portrait.src`. The supplied photo is 3:4; update `position` if the face is cropped.
+3. `siteUrl` uses `NEXT_PUBLIC_SITE_URL` when set, then Vercel's production URL, and falls back to `http://localhost:3000` locally.
 4. Keep `experienceYears`, `careerStartYear` and the `experience` dates consistent (they draw the career bar).
-5. Set `isSampleData: false`. This removes the sample notices and allows search engines to index the site.
 
 Colours are defined at the top of `src/app/globals.css`. The same teal is repeated in `icon.tsx`,
 `src/lib/og.tsx`, `scripts/make-og.mjs` and the `themeColor` in `src/lib/root-layout.tsx`.

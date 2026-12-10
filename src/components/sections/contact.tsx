@@ -20,7 +20,7 @@ export function Contact({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <Section id="contact" title={t.contactTitle} note={p.isSampleData ? t.contactNote : undefined}>
+    <Section id="contact" title={t.contactTitle}>
       <p className="max-w-xl font-serif text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{t.contactLead}</p>
       <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
         <Button asChild size="lg">
@@ -49,6 +49,17 @@ export function Contact({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      <div className="mt-10 border-t border-line pt-6">
+        <h3 className="text-lg">{t.visitingHours}</h3>
+        <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-2">
+          {p.visitingHours.map(({ label, time }) => (
+            <div key={label} className="flex gap-2">
+              <dt className="text-muted">{label}:</dt>
+              <dd className="font-semibold tabular-nums text-primary">{time}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </Section>
   );
 }
